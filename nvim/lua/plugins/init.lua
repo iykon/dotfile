@@ -17,6 +17,18 @@ require("lazy").setup({
     { "folke/which-key.nvim", lazy = true },
     { "ellisonleao/gruvbox.nvim", priority = 1000 , config = true },
     { "nvim-treesitter/nvim-treesitter", build = ":TSUpdate" },
+    {
+        "MeanderingProgrammer/render-markdown.nvim",
+        ft = { "markdown", "rmd" },
+        dependencies = {
+            "nvim-treesitter/nvim-treesitter",
+            "nvim-tree/nvim-web-devicons",
+        },
+        opts = {},
+        keys = {
+            { "<leader>mt", "<cmd>RenderMarkdown toggle<cr>", desc = "Toggle Markdown rendering" },
+        },
+    },
     { "nvim-lualine/lualine.nvim", dependencies = { "nvim-tree/nvim-web-devicons" } },
     { "nvim-tree/nvim-tree.lua", dependencies = { "nvim-tree/nvim-web-devicons" } },
     { 'akinsho/bufferline.nvim', version = "*", dependencies = 'nvim-tree/nvim-web-devicons'},
